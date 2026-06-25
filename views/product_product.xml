@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="product_product_stock_tree_inherit" model="ir.ui.view">
+        <field name="name">product.product.stock.list.inherit</field>
+        <field name="model">product.product</field>
+        <field name="inherit_id" ref="stock.product_product_stock_tree"/>
+        <field name="priority" eval="100"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='%(stock.action_view_inventory_tree)d']" position="attributes">
+                <attribute name="groups">stock_security_rules.group_stock_hand_editor</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>
+
+
